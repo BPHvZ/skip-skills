@@ -5,7 +5,7 @@ Agent skills for building multiplatform iOS/Android apps with [Skip](https://ski
 ## Installation
 
 ```bash
-npx skills add <owner>/skip-skills
+npx skills add BPHvZ/skip-skills
 ```
 
 ## Available Skills
