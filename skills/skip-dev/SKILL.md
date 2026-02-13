@@ -162,7 +162,9 @@ adb logcat | grep "com.example.myapp"
 
 3. **View generated Kotlin code** — invaluable for debugging transpilation issues:
    - In Xcode, expand `SkipStone/plugins` (apps) or `SkipLink` (frameworks)
-   - Find the `.kt` files corresponding to your Swift source
+    - Find the `.kt` files corresponding to your Swift source
+    - Use Kotlin compiler line numbers to locate the failing generated statement, then map it back to the matching Swift declaration
+    - Apply fixes in Swift source (or Skip Comments), then rebuild; do not edit generated `.kt` files directly (they are overwritten)
 
 4. **Crash traces** — demangle Swift symbols:
 ```bash
@@ -178,6 +180,21 @@ xcrun swift-demangle <mangled_symbol>
 | Gradle sync failure | Android SDK issue | Run `skip doctor` then `skip android sdk install` |
 | `Bridging error` | Missing bridge annotation | Add `// SKIP @bridge` or enable `bridging: true` in skip.yml |
 | `SkipNotSupportedError` | Using unsupported SkipUI feature | Check SkipUI docs; provide Android-specific alternative |
+
+### Transpilation Error Workflow (Using Generated Kotlin)
+
+When Lite mode transpilation fails, use this quick loop:
+
+1. Trigger a build (`xcodebuild`, Xcode Run, or `skip test`) and capture the first Kotlin error.
+2. Open the generated Kotlin file and line from the compiler output (`SkipStone/plugins` for apps, `SkipLink` for frameworks).
+3. Identify the original Swift declaration that produced that Kotlin block.
+4. Fix the Swift source using one of:
+    - simpler type annotations (especially around generics/optionals)
+    - platform guards (`#if os(Android)` / `#if !os(Android)` / `#if SKIP`)
+    - Skip Comments (`SKIP INSERT`, `SKIP REPLACE`, `SKIP DECLARE`, `SKIP NOWARN`)
+5. Rebuild and verify the same Kotlin section now compiles.
+
+Rule of thumb: treat generated Kotlin as a diagnostic artifact, not a source of truth. Keep permanent fixes in Swift and `Skip/` support files.
 
 ## Testing
 
@@ -301,7 +318,7 @@ skip android sdk list        # List available SDK packages
 
 For detailed reference material, load from the `references/` directory:
 
-- **`references/transpilation.md`** — Swift language features support table, builtin types, generics, structs, concurrency, numeric types, and transpilation-specific topics
+- **`references/transpilation.md`** — Swift language features support table, builtin types, generics, structs, concurrency, numeric types, plus a Kotlin-output troubleshooting workflow for transpilation failures
 - **`references/skip-ui.md`** — Supported SwiftUI components, ComposeView integration, composeModifier, Material3 customization, animation, images, navigation, lists, gestures
 - **`references/cross-platform.md`** — Calling Kotlin/Java APIs, Compose integration, AnyDynamicObject, Kotlin files in Sources, Android Studio workflow, model integration patterns
 - **`references/bridging.md`** — skip.yml configuration, @bridge/@bridgeMembers/@nobridge annotations, bridging Swift↔Kotlin, kotlincompat option, AnyDynamicObject usage

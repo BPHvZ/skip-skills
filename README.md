@@ -29,13 +29,14 @@ Expert guidance on building, debugging, and testing multiplatform iOS/Android ap
 - Project structure for apps and frameworks
 - Building from Xcode and CLI
 - iOS and Android debugging workflows
+- Using generated Kotlin output to diagnose and fix transpilation failures
 - Cross-platform testing with Robolectric
 - Conditional compilation patterns
 - Skip Comments for Kotlin customization
 - CLI quick reference
 
 **Reference material included:**
-- Transpilation — Swift feature support, type mapping, generics, async/await
+- Transpilation — Swift feature support, type mapping, generics, async/await, Kotlin-output troubleshooting workflow
 - SkipUI — Supported SwiftUI components, ComposeView, Material3, animation
 - Cross-platform — Kotlin/Java API access, Android Studio, model patterns
 - Bridging — skip.yml config, @bridge annotations, AnyDynamicObject

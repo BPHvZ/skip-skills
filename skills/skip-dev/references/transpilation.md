@@ -250,3 +250,47 @@ var description: String { "Custom" }
 // SKIP NOWARN
 let _ = somePatternSkipWarnsAbout
 ```
+
+## Using Generated Kotlin to Fix Transpilation Issues
+
+Generated Kotlin output is the fastest way to understand why Lite mode failed. Use it as a debugging lens, then apply permanent fixes in Swift.
+
+### Where to Find Generated Kotlin
+- **App projects:** `SkipStone/plugins/.../*.kt` (visible from the Xcode project navigator)
+- **Framework projects:** `SkipLink/.../*.kt`
+
+Do not edit generated `.kt` files directly; they are regenerated on every build.
+
+### Practical Debug Loop
+1. Run a build (`xcodebuild`, Xcode Run, or `skip test`) and copy the **first** Kotlin compiler error.
+2. Open the reported `.kt` file and line.
+3. Locate the corresponding Swift declaration (same symbol/function/type).
+4. Classify the failure:
+    - Type/nullability mismatch
+    - Unsupported Swift feature
+    - Platform API usage in shared code
+    - Complex generic/constraint inference failure
+5. Apply fix in Swift, then rebuild and confirm that Kotlin error disappears.
+
+### Kotlin Error → Swift Fix Patterns
+
+| Kotlin/Gradle Symptom | Typical Swift Cause | Durable Fix in Swift |
+|-----------------------|---------------------|----------------------|
+| `Type mismatch` / `Required: X Found: Y` | Ambiguous inference across generics or optionals | Add explicit Swift type annotations; simplify intermediate expressions |
+| `Only safe (?.) or non-null asserted (!!.) calls allowed` | Optional handling did not map cleanly | Normalize optional flow in Swift (`guard let`, early return, explicit defaults) |
+| `Unresolved reference` for Apple API | iOS-only API leaked into shared path | Wrap with `#if !os(Android)` and provide Android path (`#if os(Android)` or `#if SKIP`) |
+| Kotlin syntax around inserted code fails | Malformed `SKIP INSERT` / `SKIP REPLACE` snippet | Validate injected Kotlin syntax and imports; keep snippets minimal and local |
+| Large, hard-to-read transpiled expression fails | Complex chained Swift expression | Break Swift expression into named local variables to reduce transpiler complexity |
+
+### Skip Comments for Targeted Recovery
+- Use `SKIP INSERT` for tiny Kotlin-only additions (annotations, imports, helper values).
+- Use `SKIP REPLACE` when a specific Swift declaration needs explicit Kotlin replacement.
+- Use `SKIP DECLARE` for Kotlin declarations required by generated code.
+- Use `SKIP NOWARN` only after confirming behavior and compatibility.
+
+### Fast Triage Checklist
+- Reproduce with a clean build to avoid stale diagnostics.
+- Fix the first error before addressing cascade errors.
+- Keep generated Kotlin and Swift side-by-side while iterating.
+- Move any experimental Kotlin fix back into Swift/Skip directives.
+- Re-run tests (`skip test`) once compilation succeeds.
