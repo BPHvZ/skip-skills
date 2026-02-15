@@ -23,6 +23,7 @@ Expert guidance on building, debugging, and testing multiplatform iOS/Android ap
 - Debugging Android builds from Xcode
 - Writing conditional compilation with `#if SKIP` or `#if os(Android)`
 - Using Skip Comments (SKIP INSERT/REPLACE/DECLARE/NOWARN)
+- Understanding how unit testing works across iOS and Android in Skip
 
 **Topics covered:**
 - Mode selection (Fuse vs Lite) with decision tree
@@ -31,6 +32,7 @@ Expert guidance on building, debugging, and testing multiplatform iOS/Android ap
 - iOS and Android debugging workflows
 - Using generated Kotlin output to diagnose and fix transpilation failures
 - Cross-platform testing with Robolectric
+- Unit testing execution model and CI testing strategy
 - Conditional compilation patterns
 - Skip Comments for Kotlin customization
 - CLI quick reference
@@ -42,6 +44,7 @@ Expert guidance on building, debugging, and testing multiplatform iOS/Android ap
 - Bridging — skip.yml config, @bridge annotations, AnyDynamicObject
 - Dependencies — Skip/SwiftPM/Gradle deps, version pinning
 - CLI — Full command reference with options and workflows
+- Unit Testing — How `swift test` and `skip test` work, cross-platform test patterns, Robolectric, and CI baseline
 
 ## Compatibility
 

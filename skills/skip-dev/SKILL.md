@@ -324,5 +324,6 @@ For detailed reference material, load from the `references/` directory:
 - **`references/bridging.md`** — skip.yml configuration, @bridge/@bridgeMembers/@nobridge annotations, bridging Swift↔Kotlin, kotlincompat option, AnyDynamicObject usage
 - **`references/dependencies.md`** — Adding Skip/SwiftPM/Java/Kotlin dependencies, platform-conditional dependencies, skip.yml build blocks
 - **`references/cli.md`** — Full Skip CLI command reference with options, examples, and common workflows
+- **`references/unit-testing.md`** — How unit testing works in Skip, execution model (`swift test` vs `skip test`), cross-platform test patterns, Robolectric usage, and CI strategy
 
 Load a reference with: `read_file('<base_dir>/references/<filename>')`
